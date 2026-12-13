@@ -1,0 +1,43 @@
+appId: com.lumixs5.lumiprism
+productName: LumiPrism
+copyright: "Copyright © 2026 Lucas-Qh-Lai (github.com/Lucas-Qh-Lai) · MIT License"
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+extraResources:
+  - from: resources/dist
+    to: dist
+    filter:
+      - "S5_MOD.BIN"
+      - "S5_MODS/*.S5P"
+      - "MENU_BG.BIN"
+      - "S5___V30.bin"
+      - "SHA256SUMS.txt"
+  - from: resources/tools/s5svc.py
+    to: tools/s5svc.py
+mac:
+  icon: build/icon.icns
+  category: public.app-category.photography
+  target:
+    - target: dmg
+      arch:
+        - arm64
+  artifactName: "LumiPrism-${version}-mac-${arch}.${ext}"
+  darkModeSupport: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "LumiPrism-${version}-win-${arch}-Setup.${ext}"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
