@@ -2,7 +2,7 @@
   <img src="public/logo.svg" width="84" height="84" alt="LumiPrism Logo" />
 </p>
 
-<h1 align="center">LumiPrism <code>v1.2.0-beta</code></h1>
+<h1 align="center">LumiPrism <code>v1.2.1</code></h1>
 
 <p align="center">
   <b>简体中文</b> | <a href="README.en.md">English</a>
@@ -12,7 +12,7 @@
   松下 Lumix DC-S5 / DC-S5D 配套原生桌面客户端 — 首次安装引导、旧版一键升级、机内同款配置与素材管理（macOS / Windows）
 </p>
 
-> ⚠️ **Beta 测试版提示（未经充分实测 · 请谨慎使用）**：配套固件与当前 `v1.2.0-beta` 尚未经过充分实机长期测试，实测已知存在**较多 Bug**，部分场景下**可能出现死机、卡顿或自动重启**（拔电池或刷回官方 V2.90 还原卡可恢复）。请谨慎刷入，重要拍摄切勿依赖，务必提前备好官方 V2.90 还原卡。**欢迎有能力的开发者继续二次开发并提交 PR。**
+> ℹ️ **正式发布版 `v1.2.1` 安全提示**：内置最新 `v1.2.1` 全套固件插件（含重写版安全格式化、AF-C/EFC 连拍提速与 0.62 防误检 AI 对焦+测光）及全 5 套 AI 模型。请注意并非所有功能都经过完整实机长期验证，仍可能存在 Bug，请谨慎启用并提前备好官方 `S5___V29.bin` 还原卡。
 
 ---
 
@@ -51,4 +51,4 @@ npm run dist:win
 - 配套固件仓库：[`Lucas-Qh-Lai/lumix-s5-all-in-one`](https://github.com/Lucas-Qh-Lai/lumix-s5-all-in-one)
 - 开源 AI 对焦模型仓：[`Lucas-Qh-Lai/lumix-s5-ai-af-models`](https://github.com/Lucas-Qh-Lai/lumix-s5-ai-af-models)
 
-> **Beta 说明与开源协议**：`v1.2.0-beta` 尚未经过充分实机长期测试，实测已知存在**较多 Bug**，部分场景下**可能出现死机、卡顿或自动重启**，请谨慎使用并提前备好官方 V2.90 还原卡。本项目采用宽松的 [**MIT License**](LICENSE) 完全开源（允许免费商用、修改与再分发，作者不对任何硬件损坏或数据丢失承担责任），**欢迎有能力的开发者二次开发与提交 PR**。支持松下 Lumix DC-S5 与 DC-S5D（V2.90），不隶属于松下公司。
+> **Beta 说明与开源协议**：`v1.2.1` 已通过全量离线安全门禁与部分实机验证，但并非所有功能组合都经过充分实测，仍可能存在 Bug，请谨慎使用并提前备好官方 V2.90 还原卡。本项目采用宽松的 [**MIT License**](LICENSE) 完全开源（允许免费商用、修改与再分发，作者不对任何硬件损坏或数据丢失承担责任），**欢迎有能力的开发者二次开发与提交 PR**。支持松下 Lumix DC-S5 与 DC-S5D（V2.90），不隶属于松下公司。

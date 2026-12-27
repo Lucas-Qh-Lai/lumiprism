@@ -2,7 +2,7 @@
   <img src="public/logo.svg" width="84" height="84" alt="LumiPrism Logo" />
 </p>
 
-<h1 align="center">LumiPrism <code>v1.2.0-beta</code></h1>
+<h1 align="center">LumiPrism <code>v1.2.1</code></h1>
 
 <p align="center">
   <a href="README.md">简体中文</a> | <b>English</b>
@@ -12,7 +12,7 @@
   Native macOS &amp; Windows Companion App for Panasonic Lumix DC-S5 &amp; DC-S5D — Guided First-Time Install, One-Click Upgrades, Camera-Mirrored Config &amp; Media Manager
 </p>
 
-> ⚠️ **Beta Prerelease Notice (Limited Testing — Use with Caution)**: Companion firmware and `v1.2.0-beta` have **not** undergone exhaustive real-camera testing. Known bugs remain and certain scenarios **may cause freezes, stutter, or unexpected reboots** (recoverable via battery pull or official V2.90 restore). Use with caution and keep an official V2.90 restore card ready. **Experienced developers are warmly welcome to fork, debug, and submit PRs.**
+> ℹ️ **Official Release `v1.2.1` Safety Notice**: Bundles the complete `v1.2.1` firmware suite (rewritten non-hanging Safe Format, unlocked AF-C/EFC burst tiers, and 0.62 confidence-gated AI AF+AE) plus all 5 AI models. Not every feature has been exhaustively field-tested on hardware; enable cautiously and keep an official `S5___V29.bin` recovery card ready.
 
 ---
 
@@ -51,4 +51,4 @@ npm run dist:win
 - Companion Firmware Repo: [`Lucas-Qh-Lai/lumix-s5-all-in-one`](https://github.com/Lucas-Qh-Lai/lumix-s5-all-in-one)
 - Open AI AF Models Repo: [`Lucas-Qh-Lai/lumix-s5-ai-af-models`](https://github.com/Lucas-Qh-Lai/lumix-s5-ai-af-models)
 
-> **Beta Notice & License**: `v1.2.0-beta` has **not** undergone exhaustive real-camera testing — **known bugs remain and certain scenarios may cause freezes, stutter, or unexpected reboots**. Please use with caution and keep an official V2.90 restore card ready. Released under the permissive [**MIT License**](LICENSE) (free commercial use, modification, and redistribution permitted, provided "as is" without warranty or liability); **experienced developers are warmly welcome to fork, debug, and submit PRs.** Supports Panasonic Lumix DC-S5 & DC-S5D (V2.90); not affiliated with Panasonic Corporation.
+> **Beta Notice & License**: `v1.2.1` passes the full offline verification suite and partial hardware checks, though not all feature combinations are exhaustively field-tested. Use cautiously and keep an official V2.90 restore card ready. Released under the permissive [**MIT License**](LICENSE) (free commercial use, modification, and redistribution permitted, provided "as is" without warranty or liability); **experienced developers are warmly welcome to fork, debug, and submit PRs.** Supports Panasonic Lumix DC-S5 & DC-S5D (V2.90); not affiliated with Panasonic Corporation.

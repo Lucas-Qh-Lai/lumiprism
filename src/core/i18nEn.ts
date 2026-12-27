@@ -166,9 +166,15 @@ export const ITEM_EN: Record<string, ItemEnEntry> = {
     desc: "Keeps Dial I at stock H while Dial II engages fast 12-bit electronic shutter H+.",
   },
   burst_es_mode: {
-    title: "E-Shutter Burst Speedup",
-    desc: "Shortens inter-frame delays for faster electronic shutter continuous shooting.",
-    options: { 0: "Off", 1: "Balanced", 2: "Max Speed" },
+    title: "Burst Speed Tier (14b / 12b / Mech-EFC)",
+    desc: "14-bit tiers keep lossless RAW+JPEG. For E-12bit use JPEG-only (~10 fps accurate color; 12-bit RW2 has 14-bit header levels and decodes green). Mech-EFC+E12b keeps 14-bit on Mech/EFC and trims reset delay to 26 ms.",
+    options: {
+      0: "Off (Stock 14b)",
+      1: "Balanced 14b (RAW+JPEG)",
+      2: "Max 14b (~10–12fps)",
+      3: "E-12bit (JPEG-only ~10fps)",
+      4: "Mech-EFC + E-12bit (~10fps EFC)",
+    },
   },
   burst_afc_mode: {
     title: "AF-C Continuous Burst Speedup",
@@ -184,8 +190,8 @@ export const ITEM_EN: Record<string, ItemEnEntry> = {
     desc: "Plays a non-blocking shutter click during silent electronic bursts for pacing feedback.",
   },
   burst_6k_boost: {
-    title: "6K Photo 260M Short-GOP Boost",
-    desc: "Raises 6K Photo and Pre-Burst bitrate to 260 Mbps with shorter GOP for sharper stills.",
+    title: "6K Photo 260M Short-GOP (True 30fps JPEG)",
+    desc: "IMX410 24MP readout caps full-res burst; use 6K Photo (18MP JPEG only) for true 30 fps at 260 Mbps short-GOP.",
   },
   livend_mode: {
     title: "In-Camera Live ND Filter",
@@ -377,7 +383,7 @@ export const ITEM_EN: Record<string, ItemEnEntry> = {
   },
   sd_safefmt_en: {
     title: "In-Camera Safe Format Guard",
-    desc: "Protects firmware core, plugins, config, and LUTs when formatting the SD card in-camera.",
+    desc: "In-camera Format deletes only photos/videos (DCIM/PRIVATE/MISC) and completes cleanly while keeping firmware, plugins, config, LUTs & AI models.",
   },
   lang_unlock: {
     title: "Unlock All 27 Camera Languages",

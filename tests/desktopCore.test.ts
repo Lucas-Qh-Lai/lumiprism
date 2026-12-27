@@ -104,6 +104,12 @@ test("1. CcDiskCfg v6 default-all-off policy & 128B roundtrip + JSON export/impo
   assert.ok(CAMERA_MENU_PAGES[0].items.some((i) => i.id === "video_unlimit_rec"));
   assert.ok(!CAMERA_MENU_PAGES[2].items.some((i) => i.id === "beauty_mode"));
   assert.ok(CAMERA_MENU_PAGES[3].items.some((i) => i.id === "beauty_mode"));
+  const burstItem = CAMERA_MENU_PAGES[2].items.find((i) => i.id === "burst_es_mode");
+  assert.ok(burstItem && burstItem.options && burstItem.options.length === 5);
+  for (const modeVal of [3, 4]) {
+    const tCfg = { ...def, burstEsMode: modeVal };
+    assert.equal(decodeCcDiskCfgV6(encodeCcDiskCfgV6(tCfg)).burstEsMode, modeVal);
+  }
 
   const custom = {
     ...def,
@@ -292,7 +298,7 @@ test("3. Multi-file .S5P incremental SD deploy, probe, and read-back config veri
 });
 
 test("4. Upstream credits completeness, real V2.90 SHA-256 & Windows root ensureDir guard", async () => {
-  assert.equal(APP_VERSION, "1.2.0");
+  assert.equal(APP_VERSION, "1.2.1");
   // Regression for Blur_ZEAN Bilibili report: exact official Panasonic DC-S5 (MC801) V2.90 SHA-256!
   assert.equal(
     OFFICIAL_V29_SHA256,
@@ -561,5 +567,21 @@ test("8. User default S5_CC.CFG byte-exact match, 100% EN coverage (incl. tips &
     assert.ok(dep.writtenFiles.some((f) => f.relPath === "S5_AF/HUMAN_EYE.BIN"));
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("CcDiskCfg v6 encodes burstEsMode modes 3 (E12b) and 4 (Mech/EFC Max + E12b) cleanly in bits[3:0]", () => {
+  for (const mode of [0, 1, 2, 3, 4]) {
+    const cfg = createDefaultCcConfigV6();
+    cfg.burstEsMode = mode;
+    cfg.burstHplusDial2 = 1;
+    cfg.burstBracketFast = 1;
+    const raw = encodeCcDiskCfgV6(cfg);
+    assert.equal(raw.length, 128);
+    assert.equal(raw[0x1b], (mode & 0x0f) | (1 << 4) | (1 << 5));
+    const dec = decodeCcDiskCfgV6(raw);
+    assert.equal(dec.burstEsMode, mode);
+    assert.equal(dec.burstHplusDial2, 1);
+    assert.equal(dec.burstBracketFast, 1);
   }
 });

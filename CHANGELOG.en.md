@@ -2,9 +2,9 @@
 
 # Changelog (LumiPrism)
 
-## [1.2.0-beta] — 2026-12-20 (Public Beta Prerelease)
+## [1.2.1] — 2026-12-27 (Official Release, consolidating v1.2.0-beta)
 
-> ⚠️ **Beta Prerelease Notice (Limited Testing — Use with Caution)**: Companion firmware and `v1.2.0-beta` have **not** undergone exhaustive real-camera testing. Known bugs remain and certain scenarios **may cause freezes, stutter, or unexpected reboots** (recoverable via battery pull or official V2.90 restore). Use with caution and keep an official V2.90 restore card ready. **Experienced developers are warmly welcome to fork, debug, and submit PRs.**
+> ℹ️ **Official Release `v1.2.1`**: Bundles `v1.2.1` firmware (rewritten Safe Format, AF-C/EFC burst upgrades, 12-bit JPEG-only notice, AI 0.62 filtering/NMS/2-frame debounce/1.5 s memory + Subject AE). Not all features are exhaustively field-tested; use cautiously and keep an official V2.90 restore card ready.
 
 - Upgrade mode now defaults to also syncing the unified base `S5___V30.bin`, and the action button explicitly indicates whether the base firmware is included.
 

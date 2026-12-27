@@ -1,6 +1,6 @@
 {
   "name": "lumiprism",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "LumiPrism (光棱) — Native macOS & Windows desktop app for Panasonic Lumix DC-S5 (MC801 V2.90) All-in-One Open Firmware",
   "main": "dist-electron/electron/main.js",
   "author": "Lucas-Qh-Lai (https://github.com/Lucas-Qh-Lai)",

@@ -32,7 +32,7 @@ export interface CcDiskCfgV6 {
   afCdnnSdEn: number;         // +0x18
   hhrsMode: number;           // +0x19
   hhrsExtExp: number;         // +0x1A
-  burstEsMode: number;        // +0x1B bits[1:0]: 0=off, 1=balanced(1VD), 2=max(0VD)
+  burstEsMode: number;        // +0x1B bits[3:0]: 0=off, 1=bal14b, 2=max14b, 3=e12bFast, 4=mechEfcMax+e12b
   burstHplusDial2?: number;   // +0x1B bit4: Dial-II dedicated H+ high-speed E-Shutter (keeps Dial-I stock H)
   burstBracketFast?: number;  // +0x1B bit5: Exposure/Focus bracketing speedup (5VD -> 1VD)
   livendMode: number;         // +0x1C: 0..4 (ND2..16)
@@ -285,7 +285,7 @@ export function encodeCcDiskCfgV6(cfg: CcDiskCfgV6): Uint8Array {
   buf[0x19] = cfg.hhrsMode & 0xff;
   buf[0x1a] = cfg.hhrsExtExp & 0xff;
   buf[0x1b] =
-    (cfg.burstEsMode & 0x03) |
+    (cfg.burstEsMode & 0x0f) |
     (((cfg.burstHplusDial2 ?? 0) ? 1 : 0) << 4) |
     (((cfg.burstBracketFast ?? 0) ? 1 : 0) << 5);
   buf[0x1c] = cfg.livendMode & 0xff;
@@ -412,7 +412,7 @@ export function decodeCcDiskCfgV6(buf: Uint8Array): CcDiskCfgV6 {
     afCdnnSdEn: buf[0x18],
     hhrsMode: buf[0x19],
     hhrsExtExp: buf[0x1a],
-    burstEsMode: buf[0x1b] & 0x03,
+    burstEsMode: (buf[0x1b] & 0x0f) % 5,
     burstHplusDial2: (buf[0x1b] & (1 << 4)) ? 1 : 0,
     burstBracketFast: (buf[0x1b] & (1 << 5)) ? 1 : 0,
     livendMode: buf[0x1c],

@@ -253,10 +253,10 @@ export const MODULE_CATALOG: ModuleItem[] = [
     id: "burst_es",
     pluginId: 2,
     category: "photo",
-    nameZh: "电子快门 12-bit 高速连拍提速 (~10–12fps)",
-    nameEn: "12-bit E-Shutter High-Speed Burst (~10–12fps)",
-    summaryZh: "移除电子快门帧间人工等待并启用 12-bit 模式，显著提升电子快门连拍速度（不与其他连拍开关冲突）。",
-    summaryEn: "Removes artificial inter-frame E-Shutter waits and uses calibrated 12-bit readout (~10–12 fps, independent toggle).",
+    nameZh: "连拍 5 档提速（14-bit / 电快 12-bit / 机EFC极速）",
+    nameEn: "5-Tier Burst Speedup (14b / E-12b / Mech-EFC)",
+    summaryZh: "支持 14-bit 无损 RAW+JPEG、电快 12-bit 高速连拍（请用仅 JPEG，实测 ~10fps）及机EFC极速（机械/EFC 保留 14-bit，26ms 复位提速）。",
+    summaryEn: "Supports lossless 14-bit RAW+JPEG, 12-bit E-Shutter burst (JPEG-only ~10fps), and Mech-EFC 14-bit 26ms reset speedup.",
     defaultEnabled: false,
   },
   {
@@ -499,7 +499,7 @@ export const OPTIONAL_S5P3_PLUGINS: OptionalS5p3Spec[] = [
   { filename: "PREFLIGHT.S5P", nameZh: "拍摄前自检诊断面板",       nameEn: "Pre-Shoot Self-Check",       experimental: false, summaryZh: "100% 只读自检：汇总 8 核心插件、AI 对焦总线、SD 供电保护与 S5P3 内存状态。", summaryEn: "100% read-only diagnostics: 8 core plugins, AI AF bus, SD power/safefmt & S5P3 arena." },
   { filename: "AFTUNE.S5P",    nameZh: "AI 对焦手感微调面板",      nameEn: "AI AF Tuning Panel",         experimental: false, summaryZh: "实时安全微调 AI 置信度门槛、One-Euro 平滑阻尼与防抽搐释放票数（卸载即还原）。", summaryEn: "Live clamped AI confidence gate, One-Euro smoothing & release vote tuning (clean reset on unload)." },
   { filename: "LIDAREYE.S5P",  nameZh: "DJI LiDAR 跟焦解锁",       nameEn: "DJI Focus Pro LiDAR",        experimental: false, summaryZh: "零 EEPROM 写入映射 DC-S5D LiDAR 测距协议。", summaryEn: "Zero-EEPROM-write DC-S5D LiDAR unlock." },
-  { filename: "MFASST.S5P",   nameZh: "手动镜半按放大辅助",       nameEn: "MF Half-Press Magnify",      experimental: false, summaryZh: "基于 [0x08CC1818]==2(MF) 校验的手动头放大辅助。", summaryEn: "MF assist gated on [0x08CC1818]==2 (MF)." },
+  { filename: "MFASST.S5P",   nameZh: "手动镜半按放大辅助",       nameEn: "MF Half-Press Magnify",      experimental: false, summaryZh: "基于真实对焦模式 [0x090C946F]==3(MF) 校验的手动头放大辅助。", summaryEn: "MF assist gated on real focus mode [0x090C946F]==3 (MF)." },
   { filename: "CLEANSD.S5P",  nameZh: "白名单安全清理 SD 卡",     nameEn: "Whitelist Clean SD Media",   experimental: false, summaryZh: "仅清理 DCIM(+PRIVATE)，保留配置与 LUT。", summaryEn: "Cleans DCIM(+PRIVATE); keeps mods and LUTs." },
   { filename: "MENUKEY.S5P",  nameZh: "自定义菜单呼出热键",       nameEn: "Custom Menu Hotkey",         experimental: false, summaryZh: "支持自定义组合键呼出扩展菜单。", summaryEn: "Custom hotkey combo for opening the menu." },
   { filename: "PBBATCH.S5P",  nameZh: "回放区间批量删除",         nameEn: "Playback Range Delete",      experimental: false, summaryZh: "相册范围选择快速批量删除。", summaryEn: "Fast range selection deletion in playback." },
@@ -507,7 +507,7 @@ export const OPTIONAL_S5P3_PLUGINS: OptionalS5p3Spec[] = [
   { filename: "HDRGM.S5P",    nameZh: "ISO HDR 增益图 [实验性]",  nameEn: "ISO HDR Gain Map [EXP]",     experimental: true,  summaryZh: "实验性 JPEG ISO 21496 增益图写入。", summaryEn: "Experimental ISO 21496 HDR gain map writer." },
   { filename: "ABFOCUS.S5P",  nameZh: "AB 对焦平滑过渡 [实验性]", nameEn: "AB Focus Transition [EXP]",  experimental: true,  summaryZh: "基于 0x06661248 与 0x0664F5BA(0x1D/0x22) 的纯整数 S 曲线跟焦（需 MF 电子镜，待实机标定）。", summaryEn: "Pure-int Q15 smoothstep rack focus via 0x06661248/0x0664F5BA (MF elec lens, camera test pending)." },
   { filename: "RECMAG.S5P",   nameZh: "录像放大门控探针 [实验性]",nameEn: "RecMag Gate Probe [EXP]",    experimental: true,  summaryZh: "100% 只读诊断探测器（绝不篡改 0x0B3939D8 REC 标志），用于实机定位门控。", summaryEn: "100% read-only diagnostic probe (never writes 0x0B3939D8 REC flag)." },
-  { filename: "LUMIXLAB.S5P", nameZh: "LUMIX Lab 桥接 [实验性]",  nameEn: "LUMIX Lab Bridge [EXP]",     experimental: true,  summaryZh: "双层能力探测；在默认安全底座上安全退回仅 USB-C，BLE/Wi-Fi 需刷入 DEVKIT_NET 底座。", summaryEn: "2-layer probe; falls back safely to USB-C on safe base (BLE/Wi-Fi needs DEVKIT_NET)." },
+  { filename: "LUMIXLAB.S5P", nameZh: "LUMIX Lab (USB-C 直连)",   nameEn: "LUMIX Lab (USB-C PTP)",      experimental: false,  summaryZh: "完整 USB-C LUMIX Lab 协议（PID 0x2387 + DC-S9 伪装 + LUT/相册直传），标准安全底座开箱即用；BLE/Wi-Fi 需实验性 NET 底座。", summaryEn: "Full USB-C LUMIX Lab PTP (PID 0x2387 + DC-S9 shadow + LUT/gallery) works on safe base; BLE/Wi-Fi needs experimental NET base." },
 ];
 
 export type ModuleSelection = Record<string, boolean>;
@@ -555,7 +555,7 @@ export function applySelectionToConfigV6(
   cfg.hhrsMode = sel.hhrs_96mp ? 1 : 0;
   cfg.hhrsExtExp = sel.hhrs_96mp ? 1 : 0;
   cfg.burstHplusDial2 = sel.burst_hplus_dial2 ? 1 : 0;
-  cfg.burstEsMode = sel.burst_es ? 2 : 0;
+  cfg.burstEsMode = sel.burst_es ? (baseCfg && baseCfg.burstEsMode > 0 ? baseCfg.burstEsMode : 2) : 0;
   cfg.burstAfcMode = sel.burst_afc_12bit ? 2 : 0;
   cfg.burstBracketFast = sel.burst_bracket_fast ? 1 : 0;
   cfg.burstEshutSound = sel.burst_eshut_sound ? 1 : 0;
